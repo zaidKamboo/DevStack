@@ -15,7 +15,6 @@ import {
     FaTrophy,
     FaUsers,
 } from "react-icons/fa";
-
 import { FiArrowRight, FiGithub, FiZap } from "react-icons/fi";
 
 import Footer from "../components/common/Footer";
