@@ -46,14 +46,14 @@ const iconClass =
 
 const Navbar = () => {
 
-    const [ open, setOpen ] =
-        useState( false );
+    const [open, setOpen] =
+        useState(false);
 
-    const [ show, setShow ] =
-        useState( true );
+    const [show, setShow] =
+        useState(true);
 
     const user = useSelector(
-        select( "user" )
+        select("user")
     );
 
     const dispatch = useDispatch();
@@ -65,7 +65,7 @@ const Navbar = () => {
         useLocation();
 
     const lastScrollY =
-        useRef( 0 );
+        useRef(0);
 
     const links = [
         {
@@ -80,7 +80,7 @@ const Navbar = () => {
             path: "/features",
         },
 
-        ...( user?.name
+        ...(user?.name
             ? [
                 {
                     name: "Dashboard",
@@ -89,14 +89,14 @@ const Navbar = () => {
                     path: "/dashboard",
                 },
             ]
-            : [] ),
+            : []),
     ];
 
     // =====================================
     // 🔥 HIDE / SHOW NAVBAR
     // =====================================
 
-    useEffect( () => {
+    useEffect(() => {
 
         const handleScroll = () => {
 
@@ -107,7 +107,7 @@ const Navbar = () => {
                 currentScrollY < 50
             ) {
 
-                setShow( true );
+                setShow(true);
 
             }
 
@@ -116,16 +116,16 @@ const Navbar = () => {
                 lastScrollY.current
             ) {
 
-                setShow( false );
+                setShow(false);
 
                 // 🔥 CLOSE MOBILE MENU
-                setOpen( false );
+                setOpen(false);
 
             }
 
             else {
 
-                setShow( true );
+                setShow(true);
 
             }
 
@@ -145,7 +145,7 @@ const Navbar = () => {
                 handleScroll
             );
 
-    }, [] );
+    }, []);
 
     // =====================================
     // 🔥 LOGOUT
@@ -154,7 +154,7 @@ const Navbar = () => {
     const handleLogout = () => {
 
         dispatch(
-            logout( navigate )
+            logout(navigate)
         );
 
     };
@@ -167,30 +167,30 @@ const Navbar = () => {
             ===================================== */}
 
             <motion.nav
-                initial={ { y: 0 } }
+                initial={{ y: 0 }}
 
-                animate={ {
+                animate={{
                     y: show
                         ? 0
                         : -100,
-                } }
+                }}
 
-                transition={ {
+                transition={{
                     duration: 0.3,
-                } }
+                }}
 
                 className="fixed top-0 left-0 w-full z-50 backdrop-blur-3xl bg-black/40 border-b border-green-500/10 shadow-[0_0_40px_rgba(34,197,94,0.06)] overflow-hidden"
             >
 
-                {/* 🔥 TOP GLOW */ }
+                {/* 🔥 TOP GLOW */}
 
                 <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-green-400 to-transparent opacity-80 shadow-[0_0_12px_rgba(34,197,94,0.8)]" />
 
-                {/* 🔥 GRID */ }
+                {/* 🔥 GRID */}
 
                 <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#22c55e_1px,transparent_1px),linear-gradient(to_bottom,#22c55e_1px,transparent_1px)] bg-[size:40px_40px]" />
 
-                {/* 🔥 GLOW */ }
+                {/* 🔥 GLOW */}
 
                 <div className="absolute top-0 right-0 w-72 h-72 bg-green-500/10 blur-3xl rounded-full" />
 
@@ -228,7 +228,7 @@ const Navbar = () => {
 
                     <div className="hidden md:flex items-center gap-3">
 
-                        { links.map(
+                        {links.map(
                             (
                                 link,
                                 i
@@ -241,19 +241,19 @@ const Navbar = () => {
                                 return (
 
                                     <Link
-                                        key={ i }
+                                        key={i}
                                         to={
                                             link.path
                                         }
                                     >
 
                                         <motion.div
-                                            whileHover={ {
+                                            whileHover={{
                                                 y: -2,
                                                 scale: 1.02,
-                                            } }
+                                            }}
 
-                                            className={ `
+                                            className={`
                                             relative overflow-hidden
                                             flex items-center gap-2
                                             px-5 py-3
@@ -279,14 +279,14 @@ const Navbar = () => {
                                             `}
                                         >
 
-                                            { isActive && (
+                                            {isActive && (
 
                                                 <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 via-transparent to-transparent pointer-events-none" />
 
-                                            ) }
+                                            )}
 
                                             <span
-                                                className={ `
+                                                className={`
                                                 relative z-10
                                                 ${iconClass}
 
@@ -302,13 +302,13 @@ const Navbar = () => {
                                                 `}
                                             >
 
-                                                { link.icon }
+                                                {link.icon}
 
                                             </span>
 
                                             <span className="relative z-10 font-medium text-sm tracking-wide">
 
-                                                { link.name }
+                                                {link.name}
 
                                             </span>
 
@@ -319,7 +319,7 @@ const Navbar = () => {
                                 );
 
                             }
-                        ) }
+                        )}
 
                     </div>
 
@@ -329,19 +329,19 @@ const Navbar = () => {
 
                     <div className="hidden md:flex items-center gap-4">
 
-                        { user?.name ? (
+                        {user?.name ? (
 
                             <motion.div
-                                whileHover={ {
+                                whileHover={{
                                     y: -2,
-                                } }
+                                }}
 
                                 className="relative overflow-hidden flex items-center gap-3 px-4 py-2 rounded-full bg-gradient-to-r from-black via-[#04130c] to-[#052e16]/60 border border-green-500/10 shadow-[0_0_30px_rgba(34,197,94,0.06)]"
                             >
 
                                 <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 via-transparent to-transparent pointer-events-none" />
 
-                                { user?.profile_image ? (
+                                {user?.profile_image ? (
 
                                     <div className="relative">
 
@@ -363,11 +363,11 @@ const Navbar = () => {
 
                                     <FaUserCircle className="text-[28px] text-green-400 drop-shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
 
-                                ) }
+                                )}
 
                                 <span className="relative z-10 text-sm text-green-400 font-medium tracking-wide">
 
-                                    { user?.name }
+                                    {user?.name}
 
                                 </span>
 
@@ -390,12 +390,12 @@ const Navbar = () => {
                             <>
 
                                 <motion.button
-                                    whileHover={ {
+                                    whileHover={{
                                         scale: 1.04,
                                         y: -2,
-                                    } }
+                                    }}
 
-                                    onClick={ () =>
+                                    onClick={() =>
                                         navigate(
                                             "/login"
                                         )
@@ -411,12 +411,12 @@ const Navbar = () => {
                                 </motion.button>
 
                                 <motion.button
-                                    whileHover={ {
+                                    whileHover={{
                                         scale: 1.05,
                                         y: -2,
-                                    } }
+                                    }}
 
-                                    onClick={ () =>
+                                    onClick={() =>
                                         navigate(
                                             "/signup"
                                         )
@@ -426,18 +426,18 @@ const Navbar = () => {
                                 >
 
                                     <motion.div
-                                        animate={ {
+                                        animate={{
                                             x: [
                                                 "-100%",
                                                 "220%",
                                             ],
-                                        } }
+                                        }}
 
-                                        transition={ {
+                                        transition={{
                                             repeat: Infinity,
                                             duration: 3,
                                             ease: "linear",
-                                        } }
+                                        }}
 
                                         className="absolute top-0 left-0 h-full w-16 bg-white/20 blur-md rotate-12"
                                     />
@@ -454,7 +454,7 @@ const Navbar = () => {
 
                             </>
 
-                        ) }
+                        )}
 
                     </div>
 
@@ -465,11 +465,11 @@ const Navbar = () => {
                     <div className="md:hidden">
 
                         <motion.button
-                            whileTap={ {
+                            whileTap={{
                                 scale: 0.92,
-                            } }
+                            }}
 
-                            onClick={ () =>
+                            onClick={() =>
                                 setOpen(
                                     !open
                                 )
@@ -478,7 +478,7 @@ const Navbar = () => {
                             className="relative w-11 h-11 rounded-full bg-gradient-to-br from-black via-[#052e16] to-[#22c55e]/20 border border-green-500/20 flex items-center justify-center text-green-400 shadow-[0_0_20px_rgba(34,197,94,0.15)]"
                         >
 
-                            { open
+                            {open
                                 ? <FiX className="text-[24px]" />
                                 : <FiMenu className="text-[24px]" />
                             }
@@ -496,27 +496,27 @@ const Navbar = () => {
             ===================================== */}
             <AnimatePresence>
 
-                { open && (
+                {open && (
 
                     <motion.div
-                        initial={ {
+                        initial={{
                             opacity: 0,
                             y: -15,
-                        } }
+                        }}
 
-                        animate={ {
+                        animate={{
                             opacity: 1,
                             y: 0,
-                        } }
+                        }}
 
-                        exit={ {
+                        exit={{
                             opacity: 0,
                             y: -15,
-                        } }
+                        }}
 
-                        transition={ {
+                        transition={{
                             duration: 0.22,
-                        } }
+                        }}
 
                         className="
             md:hidden
@@ -539,11 +539,11 @@ const Navbar = () => {
             pb-5
             ">
 
-                            {/* GRID */ }
+                            {/* GRID */}
 
                             <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#22c55e_1px,transparent_1px),linear-gradient(to_bottom,#22c55e_1px,transparent_1px)] bg-[size:40px_40px]" />
 
-                            {/* GLOW */ }
+                            {/* GLOW */}
 
                             <div className="absolute top-0 right-0 w-52 h-52 bg-green-500/10 blur-3xl rounded-full" />
 
@@ -555,7 +555,7 @@ const Navbar = () => {
 
                                 <div className="flex flex-col items-center pl-4">
 
-                                    { links.map( ( link, i ) => {
+                                    {links.map((link, i) => {
 
                                         const isActive =
                                             location.pathname ===
@@ -564,22 +564,22 @@ const Navbar = () => {
                                         return (
 
                                             <Link
-                                                key={ i }
-                                                to={ link.path }
+                                                key={i}
+                                                to={link.path}
 
-                                                onClick={ () =>
-                                                    setOpen( false )
+                                                onClick={() =>
+                                                    setOpen(false)
                                                 }
 
                                                 className="block"
                                             >
 
                                                 <motion.div
-                                                    whileTap={ {
+                                                    whileTap={{
                                                         scale: 0.98,
-                                                    } }
+                                                    }}
 
-                                                    className={ `
+                                                    className={`
                                         relative
                                         flex items-center justify-center gap-3
                                         py-3
@@ -597,17 +597,17 @@ const Navbar = () => {
                                         `}
                                                 >
 
-                                                    {/* ACTIVE LINE */ }
+                                                    {/* ACTIVE LINE */}
 
-                                                    { isActive && (
+                                                    {isActive && (
 
                                                         <div className="absolute -left-6 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-full bg-green-400 shadow-[0_0_12px_rgba(34,197,94,0.9)]" />
 
-                                                    ) }
+                                                    )}
 
-                                                    {/* ICON */ }
+                                                    {/* ICON */}
 
-                                                    <div className={ `
+                                                    <div className={`
                                         text-[18px]
 
                                         ${isActive
@@ -621,15 +621,15 @@ const Navbar = () => {
                                                         }
                                         `}>
 
-                                                        { link.icon }
+                                                        {link.icon}
 
                                                     </div>
 
-                                                    {/* TEXT */ }
+                                                    {/* TEXT */}
 
                                                     <span className="text-sm tracking-wide font-medium">
 
-                                                        { link.name }
+                                                        {link.name}
 
                                                     </span>
 
@@ -639,7 +639,7 @@ const Navbar = () => {
 
                                         );
 
-                                    } ) }
+                                    })}
 
                                 </div>
 
@@ -647,20 +647,20 @@ const Navbar = () => {
                     🔥 AUTH LINKS
                     ===================================== */}
 
-                                { !user?.name && (
+                                {!user?.name && (
 
                                     <div className="mt-4 pt-4 border-t border-green-500/10 flex flex-col items-center gap-4">
 
-                                        {/* LOGIN */ }
+                                        {/* LOGIN */}
 
                                         <button
-                                            onClick={ () => {
+                                            onClick={() => {
 
-                                                navigate( "/login" );
+                                                navigate("/login");
 
-                                                setOpen( false );
+                                                setOpen(false);
 
-                                            } }
+                                            }}
 
                                             className="
                                 flex items-center gap-2
@@ -676,16 +676,16 @@ const Navbar = () => {
 
                                         </button>
 
-                                        {/* SIGNUP */ }
+                                        {/* SIGNUP */}
 
                                         <button
-                                            onClick={ () => {
+                                            onClick={() => {
 
-                                                navigate( "/signup" );
+                                                navigate("/signup");
 
-                                                setOpen( false );
+                                                setOpen(false);
 
-                                            } }
+                                            }}
 
                                             className="
                                 flex items-center gap-2
@@ -703,7 +703,7 @@ const Navbar = () => {
 
                                     </div>
 
-                                ) }
+                                )}
 
                             </div>
 
@@ -711,7 +711,7 @@ const Navbar = () => {
 
                     </motion.div>
 
-                ) }
+                )}
 
             </AnimatePresence>
 

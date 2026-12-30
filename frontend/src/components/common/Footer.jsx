@@ -1,344 +1,281 @@
+
 import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+
 import {
     FaGithub,
     FaLinkedin,
-    FaTwitter,
     FaCode,
 } from "react-icons/fa";
-import { HiSparkles } from "react-icons/hi";
 
-const iconClass = "text-[18px] text-green-400";
-const socialIconClass = "text-[20px]";
+import {
+    HiSparkles,
+} from "react-icons/hi";
+
+import {
+    FiArrowUpRight,
+    FiClock,
+} from "react-icons/fi";
+
+const navigationLinks = [
+    { name: "Home", href: "#home" },
+    { name: "Features", href: "#features" },
+    { name: "How It Works", href: "#how-it-works" },
+    { name: "Analytics", href: "#analytics-demo" },
+    { name: "Get Started", href: "#get-started" },
+];
+
+const socialLinks = [
+    {
+        name: "GitHub",
+        icon: FaGithub,
+        href: "https://github.com/",
+    },
+    {
+        name: "LinkedIn",
+        icon: FaLinkedin,
+        href: "https://www.linkedin.com/",
+    },
+];
 
 const Footer = () => {
-    const [ time, setTime ] = useState( "" );
+    const [time, setTime] = useState("");
 
-    useEffect( () => {
+    // Update clock once per minute
+    useEffect(() => {
         const updateTime = () => {
             const now = new Date();
+
             setTime(
-                now.toLocaleTimeString( [], {
+                now.toLocaleTimeString([], {
                     hour: "2-digit",
                     minute: "2-digit",
-                    second: "2-digit",
-                } )
+                    timeZoneName: "short",
+                })
             );
         };
 
         updateTime();
-        const interval = setInterval( updateTime, 1000 );
 
-        return () => clearInterval( interval );
-    }, [] );
+        const interval = setInterval(updateTime, 60000);
+
+        return () => clearInterval(interval);
+    }, []);
+
+    const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="relative bg-black text-white px-4 sm:px-6 py-14 overflow-hidden border-t border-green-500/10">
+        <footer className="relative isolate overflow-hidden border-t border-green-500/15 bg-[#050807] px-4 pt-16 text-white sm:px-6 sm:pt-20">
 
-            {/* ===================================== */ }
-            {/* 🔥 BACKGROUND */ }
-            {/* ===================================== */ }
+            {/* Background Effects */}
+            <div className="pointer-events-none absolute inset-0 -z-10">
 
-            {/* GRID */ }
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,rgba(34,197,94,0.10),transparent_65%)]" />
 
-            <div className="absolute inset-0 opacity-[0.04] bg-[linear-gradient(rgba(34,197,94,0.08)_1px,transparent_1px),linear-gradient(to_right,rgba(34,197,94,0.08)_1px,transparent_1px)] bg-[size:50px_50px]" />
+                <div className="absolute -left-40 bottom-0 h-80 w-80 rounded-full bg-green-500/[0.06] blur-[120px]" />
 
-            {/* RADIAL GLOW */ }
+                <div className="absolute -right-40 top-0 h-80 w-80 rounded-full bg-emerald-500/[0.06] blur-[120px]" />
 
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(34,197,94,0.14),transparent_70%)]" />
+                <div
+                    className="absolute inset-0 opacity-[0.025]"
+                    style={{
+                        backgroundImage:
+                            "linear-gradient(rgba(34,197,94,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(34,197,94,0.5) 1px, transparent 1px)",
+                        backgroundSize: "55px 55px",
+                    }}
+                />
 
-            {/* GLOW ORBS */ }
+            </div>
 
-            <motion.div
-                animate={ { y: [ 0, -20, 0 ] } }
+            {/* Top Accent */}
+            <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-green-400/70 to-transparent shadow-[0_0_15px_rgba(34,197,94,0.5)]" />
 
-                transition={ {
-                    duration: 6,
-                    repeat: Infinity,
-                } }
+            <div className="mx-auto max-w-7xl">
 
-                className="absolute top-10 left-10 w-72 h-72 bg-green-500/10 blur-3xl rounded-full"
-            />
+                {/* Main Footer Content */}
+                <div className="grid grid-cols-1 gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
 
-            <motion.div
-                animate={ { y: [ 0, 20, 0 ] } }
+                    {/* Brand Section */}
+                    <div className="text-center sm:text-left lg:col-span-5">
 
-                transition={ {
-                    duration: 8,
-                    repeat: Infinity,
-                } }
+                        {/* Logo */}
+                        <a
+                            href="#home"
+                            aria-label="DevStack home"
+                            className="group inline-flex items-center justify-center gap-3 sm:justify-start"
+                        >
+                            <div className="relative flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl border border-green-500/25 bg-gradient-to-br from-[#0b1c11] to-[#050807] shadow-[0_0_25px_rgba(34,197,94,0.12)] transition duration-300 group-hover:border-green-400/50 group-hover:shadow-[0_0_35px_rgba(34,197,94,0.2)]">
 
-                className="absolute bottom-10 right-10 w-72 h-72 bg-green-400/10 blur-3xl rounded-full"
-            />
+                                <div className="absolute inset-0 bg-green-500/10 opacity-0 blur-xl transition duration-300 group-hover:opacity-100" />
 
-            {/* TOP NEON LINE */ }
+                                <FaCode className="relative z-10 text-xl text-green-400" />
 
-            <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-green-400 to-transparent shadow-[0_0_15px_rgba(34,197,94,0.8)] mb-12" />
+                            </div>
 
-            {/* ===================================== */ }
-            {/* CONTENT */ }
-            {/* ===================================== */ }
+                            <span className="bg-gradient-to-r from-green-300 via-green-400 to-emerald-500 bg-clip-text text-2xl font-black tracking-tight text-transparent">
+                                DevStack
+                            </span>
+                        </a>
 
-            <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 text-center sm:text-left relative z-10">
-
-                {/* ===================================== */ }
-                {/* BRAND */ }
-                {/* ===================================== */ }
-
-                <motion.div
-                    initial={ {
-                        opacity: 0,
-                        y: 30,
-                    } }
-
-                    whileInView={ {
-                        opacity: 1,
-                        y: 0,
-                    } }
-                >
-
-                    {/* LOGO */ }
-
-                    <div className="flex items-center gap-3 justify-center sm:justify-start">
-
-                        <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-black via-[#052e16] to-[#22c55e]/30 border border-green-500/20 flex items-center justify-center shadow-[0_0_25px_rgba(34,197,94,0.25)] overflow-hidden">
-
-                            {/* GLOW */ }
-
-                            <div className="absolute inset-0 bg-green-500/10 blur-xl" />
-
-                            <FaCode className="relative z-10 text-[22px] text-green-400 drop-shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
-
-                        </div>
-
-                        <h2 className="text-2xl font-black bg-gradient-to-r from-green-300 via-green-400 to-green-500 bg-clip-text text-transparent tracking-tight">
-
-                            DevStack
-
-                        </h2>
-
-                    </div>
-
-                    {/* DESCRIPTION */ }
-
-                    <p className="text-gray-400 text-sm mt-4 max-w-xs mx-auto sm:mx-0 leading-relaxed">
-
-                        Analyze your GitHub profile, discover developer insights,
-                        visualize engineering patterns, and showcase your coding identity
-                        with futuristic AI-powered analytics.
-
-                    </p>
-
-                    {/* TIME */ }
-
-                    <div className="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-gradient-to-r from-black via-[#04130c] to-[#052e16]/60 border border-green-500/10 shadow-[0_0_20px_rgba(34,197,94,0.08)]">
-
-                        <div className="w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(34,197,94,1)] animate-pulse" />
-
-                        <p className="text-green-400 text-xs tracking-wide">
-
-                            { time }
-
+                        {/* Description */}
+                        <p className="mx-auto mt-6 max-w-sm text-sm leading-7 text-gray-400 sm:mx-0">
+                            Analyze your GitHub profile, discover developer
+                            insights, visualize engineering patterns, and
+                            showcase your coding identity with DevStack.
                         </p>
 
-                    </div>
+                        {/* Live Clock */}
+                        <div className="mt-6 inline-flex items-center gap-3 rounded-xl border border-green-500/15 bg-green-500/[0.04] px-4 py-3">
 
-                </motion.div>
+                            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-green-500/10">
+                                <FiClock className="text-green-400" />
+                            </div>
 
-                {/* ===================================== */ }
-                {/* QUICK LINKS */ }
-                {/* ===================================== */ }
+                            <div className="text-left">
+                                <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-gray-500">
+                                    Local Time
+                                </p>
 
-                <motion.div
-                    initial={ {
-                        opacity: 0,
-                        y: 30,
-                    } }
+                                <p className="mt-1 text-xs font-medium text-green-400">
+                                    {time || "--:--"}
+                                </p>
+                            </div>
 
-                    whileInView={ {
-                        opacity: 1,
-                        y: 0,
-                    } }
-
-                    transition={ {
-                        delay: 0.1,
-                    } }
-                >
-
-                    <h3 className="text-green-400 font-semibold mb-5 flex items-center gap-3 justify-center sm:justify-start text-lg">
-
-                        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-black via-[#052e16] to-[#22c55e]/20 border border-green-500/20 flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.2)]">
-
-                            <HiSparkles className={ iconClass } />
+                            <span className="ml-2 h-2 w-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
 
                         </div>
 
-                        Quick Links
+                    </div>
 
-                    </h3>
+                    {/* Navigation */}
+                    <div className="text-center sm:text-left lg:col-span-3">
 
-                    <ul className="space-y-3">
+                        <div className="mb-6 flex items-center justify-center gap-3 sm:justify-start">
 
-                        { [ "Home", "Features"].map(
-                            ( item, i ) => (
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-500/20 bg-green-500/[0.08]">
+                                <HiSparkles className="text-lg text-green-400" />
+                            </div>
 
-                                <motion.li
-                                    key={ i }
-
-                                    whileHover={ {
-                                        x: 6,
-                                    } }
-
-                                    className="group relative overflow-hidden inline-flex items-center gap-3 px-4 py-3 rounded-2xl bg-black/30 border border-green-500/10 text-gray-400 hover:text-green-400 transition cursor-pointer"
-                                >
-
-                                    {/* GLOW */ }
-
-                                    <div className="absolute inset-0 bg-gradient-to-r from-green-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300" />
-
-                                    {/* DOT */ }
-
-                                    <div className="relative w-2 h-2 rounded-full bg-green-400 shadow-[0_0_10px_rgba(34,197,94,1)]" />
-
-                                    <span className="relative z-10 text-sm tracking-wide">
-
-                                        { item }
-
-                                    </span>
-
-                                </motion.li>
-
-                            )
-                        ) }
-
-                    </ul>
-
-                </motion.div>
-
-                {/* ===================================== */ }
-                {/* SOCIAL */ }
-                {/* ===================================== */ }
-
-                <motion.div
-                    initial={ {
-                        opacity: 0,
-                        y: 30,
-                    } }
-
-                    whileInView={ {
-                        opacity: 1,
-                        y: 0,
-                    } }
-
-                    transition={ {
-                        delay: 0.2,
-                    } }
-                >
-                    Analyze
-                    <h3 className="text-green-400 font-semibold mb-5 flex items-center gap-3 justify-center sm:justify-start text-lg">
-
-                        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-black via-[#052e16] to-[#22c55e]/20 border border-green-500/20 flex items-center justify-center shadow-[0_0_20px_rgba(34,197,94,0.2)]">
-
-                            <FaGithub className="text-green-400" />
+                            <h3 className="text-base font-semibold text-white">
+                                Explore
+                            </h3>
 
                         </div>
 
-                        Connect
+                        <ul className="space-y-4">
 
-                    </h3>
+                            {navigationLinks.map((link) => (
+                                <li key={link.name}>
 
-                    <div className="flex justify-center sm:justify-start gap-5">
+                                    <a
+                                        href={link.href}
+                                        className="group inline-flex items-center gap-2 text-sm text-gray-400 transition duration-200 hover:translate-x-1 hover:text-green-400 focus-visible:outline-none focus-visible:text-green-400"
+                                    >
 
-                        { [ FaGithub, FaLinkedin, FaTwitter ].map(
-                            ( Icon, i ) => (
+                                        <span className="h-1.5 w-1.5 rounded-full bg-green-500/50 transition group-hover:bg-green-400 group-hover:shadow-[0_0_8px_rgba(34,197,94,0.8)]" />
 
-                                <motion.div
-                                    key={ i }
+                                        {link.name}
 
-                                    whileHover={ {
-                                        scale: 1.15,
-                                        y: -4,
-                                    } }
+                                        <FiArrowUpRight className="text-xs opacity-0 transition group-hover:opacity-100" />
 
-                                    whileTap={ {
-                                        scale: 0.92,
-                                    } }
+                                    </a>
 
-                                    className="group relative w-14 h-14 rounded-2xl bg-gradient-to-br from-black via-[#04130c] to-[#052e16]/70 border border-green-500/10 flex items-center justify-center cursor-pointer overflow-hidden shadow-[0_0_25px_rgba(34,197,94,0.08)]"
-                                >
+                                </li>
+                            ))}
 
-                                    {/* GLOW */ }
-
-                                    <div className="absolute inset-0 bg-green-500/10 opacity-0 group-hover:opacity-100 transition duration-300 blur-xl" />
-
-                                    <Icon className={ `${socialIconClass} relative z-10 text-gray-400 group-hover:text-green-400 transition duration-300` } />
-
-                                </motion.div>
-
-                            )
-                        ) }
+                        </ul>
 
                     </div>
 
-                </motion.div>
+                    {/* Social Section */}
+                    <div className="text-center sm:text-left lg:col-span-4">
 
-            </div>
+                        <div className="mb-6 flex items-center justify-center gap-3 sm:justify-start">
 
-            {/* ===================================== */ }
-            {/* MARQUEE */ }
-            {/* ===================================== */ }
+                            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-green-500/20 bg-green-500/[0.08]">
+                                <FaGithub className="text-lg text-green-400" />
+                            </div>
 
-            <div className="overflow-hidden mt-14 relative z-10">
+                            <h3 className="text-base font-semibold text-white">
+                                Connect With Us
+                            </h3>
 
-                <motion.div
-                    animate={ {
-                        x: [ "100%", "-100%" ],
-                    } }
+                        </div>
 
-                    transition={ {
-                        duration: 14,
-                        repeat: Infinity,
-                        ease: "linear",
-                    } }
+                        <p className="mb-6 max-w-xs text-sm leading-6 text-gray-400">
+                            Follow the journey, explore the code, and stay
+                            connected with the developer community.
+                        </p>
 
-                    className="whitespace-nowrap text-green-400/90 text-sm tracking-[0.3em] uppercase"
-                >
+                        {/* Social Links */}
+                        <div className="flex justify-center gap-3 sm:justify-start">
 
-                    DevStack • Analyze • Share • Grow • Build • Code • Repeat •
-                    Developer Intelligence • Open Source • AI Powered •
+                            {socialLinks.map((social) => {
+                                const Icon = social.icon;
 
-                </motion.div>
+                                return (
+                                    <a
+                                        key={social.name}
+                                        href={social.href}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        aria-label={`Visit DevStack on ${social.name} `}
+                                        className="group flex h-12 w-12 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-gray-400 transition-all duration-300 hover:-translate-y-1 hover:border-green-500/30 hover:bg-green-500/10 hover:text-green-400 hover:shadow-[0_8px_25px_rgba(34,197,94,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400"
+                                    >
+                                        <Icon className="text-xl transition-transform duration-300 group-hover:scale-110" />
+                                    </a>
+                                );
+                            })}
 
-            </div>
+                        </div>
 
-            {/* ===================================== */ }
-            {/* BOTTOM */ }
-            {/* ===================================== */ }
+                        {/* Community Badge */}
+                        <div className="mt-7 inline-flex items-center gap-2 rounded-full border border-green-500/15 bg-green-500/[0.05] px-3 py-2">
 
-            <div className="mt-10 pt-6 border-t border-green-500/10 flex flex-col sm:flex-row items-center justify-between text-gray-500 text-xs sm:text-sm gap-4 relative z-10">
+                            <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
 
-                <p className="tracking-wide">
+                            <span className="text-[10px] font-medium tracking-wide text-green-400">
+                                BUILT FOR DEVELOPERS
+                            </span>
 
-                    © 2026 DevStack. All rights reserved.
+                        </div>
 
-                </p>
+                    </div>
 
-                <motion.p
-                    animate={ {
-                        opacity: [ 0.5, 1, 0.5 ],
-                    } }
+                </div>
 
-                    transition={ {
-                        duration: 2,
-                        repeat: Infinity,
-                    } }
+                {/* Brand Marquee - Static for better performance */}
+                <div className="relative overflow-hidden border-y border-green-500/10 py-5">
 
-                    className="text-green-400 text-center tracking-wide"
-                >
+                    <p className="text-center text-[10px] font-semibold uppercase leading-7 tracking-[0.25em] text-green-400/50 sm:text-xs sm:tracking-[0.35em]">
+                        DEVSTACK <span className="mx-2 text-green-500">•</span>
+                        ANALYZE <span className="mx-2 text-green-500">•</span>
+                        SHARE <span className="mx-2 text-green-500">•</span>
+                        GROW <span className="mx-2 text-green-500">•</span>
+                        BUILD <span className="mx-2 text-green-500">•</span>
+                        CODE <span className="mx-2 text-green-500">•</span>
+                        REPEAT
+                    </p>
 
-                    Building futuristic developer identity platforms
+                </div>
 
-                </motion.p>
+                {/* Bottom Footer */}
+                <div className="flex flex-col items-center justify-between gap-4 py-7 text-center sm:flex-row sm:text-left">
+
+                    <p className="text-xs text-gray-500">
+                        © {currentYear}{" "}
+                        <span className="font-semibold text-gray-300">
+                            DevStack
+                        </span>
+                        . All rights reserved.
+                    </p>
+
+                    <p className="flex items-center gap-2 text-xs text-gray-500">
+                        <span className="h-1.5 w-1.5 rounded-full bg-green-400" />
+
+                        Building smarter developer identities.
+                    </p>
+
+                </div>
 
             </div>
 
